@@ -1,7 +1,8 @@
-name: HN Style Formatter
+name: 'HN Style Formatter'
 type: module
-description: Provides a formatter to display richtext as text with a list of links.
-core_version_requirement: ^8 || ^9 || ^10
+description: 'Shows formatted text as plain text with numbered links, and lists the link addresses below it.'
 package: Custom
+version: v3.0.0
+core_version_requirement: ^11.5
 dependencies:
-  - text
+  - drupal:text

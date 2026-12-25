@@ -1,6 +1,10 @@
 {
   "name": "slattery/hn_style_formatter",
-  "description": "d10 formatter textonly with links from wysiwyg",
+  "description": "Shows formatted text as plain text with numbered links, and lists the link addresses below it.",
   "type": "drupal-custom-module",
-  "license": "GPL-2.0-or-later"
+  "license": "GPL-2.0-or-later",
+  "require": {
+    "php": ">=8.3",
+    "drupal/core": "^11.5"
+  }
 }
