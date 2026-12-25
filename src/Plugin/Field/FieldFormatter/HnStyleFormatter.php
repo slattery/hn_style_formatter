@@ -28,7 +28,7 @@ class HnStyleFormatter extends FormatterBase {
     $footnote_counter = 1;
 
     foreach ($items as $delta => $item) {
-      $text = $item->value;
+      $text = (string) $item->value;
 
       $baseline = strip_tags($text, '<a>');
       // Regular expression to find links in HTML

@@ -128,4 +128,14 @@ class FormatterTest extends KernelTestBase {
     ], $this->renderValues(['<a href="/a">A</a>', '<a href="/b">B</a>', 'None']));
   }
 
+  /**
+   * Tests a value that has a summary but no text.
+   */
+  public function testSummaryOnly(): void {
+    $items = EntityTest::create()->get('field_text_with_summary');
+    $items->appendItem(['value' => NULL, 'summary' => 'Short', 'format' => 'plain_text']);
+    $build = $items->view(['type' => 'hn_style_formatter']);
+    $this->assertSame('', (string) $this->container->get('renderer')->renderInIsolation($build[0]));
+  }
+
 }
