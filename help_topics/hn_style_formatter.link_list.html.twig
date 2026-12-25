@@ -1,0 +1,22 @@
+---
+label: 'Showing text with a list of links'
+top_level: true
+related:
+  - field_ui.manage_display
+---
+<h2>{% trans %}Goal{% endtrans %}</h2>
+<p>{% trans %}Show a long formatted text field as plain text, with a number after each link and the link addresses listed below the text.{% endtrans %}</p>
+<h2>{% trans %}Steps{% endtrans %}</h2>
+<ol>
+  <li>{% trans %}Open the <em>Manage display</em> page of the content type, or of the other item that has the field.{% endtrans %}</li>
+  <li>{% trans %}Find a field of the type <em>Long text</em> or <em>Long text with summary</em>.{% endtrans %}</li>
+  <li>{% trans %}In the <em>Format</em> column, choose <em>Plain Text with Linklist</em>. It has no settings.{% endtrans %}</li>
+  <li>{% trans %}Click <em>Save</em>.{% endtrans %}</li>
+</ol>
+<h2>{% trans %}What is shown{% endtrans %}</h2>
+<ul>
+  <li>{% trans %}A link to <code>/about</code> with the text "About us" becomes <code>[About us][1]</code>, and the list has the line <code>[1]: /about</code>. The addresses are text, not links.{% endtrans %}</li>
+  <li>{% trans %}Paragraphs and line breaks are kept as line breaks. Images, bold text and other formatting are removed.{% endtrans %}</li>
+  <li>{% trans %}If the field has several values, each value has its own list. The numbers continue from one value to the next.{% endtrans %}</li>
+  <li>{% trans %}The filters of the text format are not applied, so for example embedded media is left out.{% endtrans %}</li>
+</ul>
