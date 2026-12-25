@@ -86,9 +86,37 @@ class FormatterTest extends KernelTestBase {
    */
   public function testLinks(): void {
     $value = '<p>See <a href="https://a.example/?x=1&amp;y=2">the <strong>A</strong></a> and <a class="b" href=\'/b\'>B</a>.</p>';
-    $expected = "See [the A][1] and [B][2].[1]: https://a.example/?x=1&amp;y=2\n[2]: /b\n";
+    $expected = "See [the A][1] and [B][2].<br>[1]: https://a.example/?x=1&amp;y=2<br>[2]: /b";
     $this->assertSame([$expected], $this->renderValues([$value]));
     $this->assertSame([$expected], $this->renderValues([$value], 'text_with_summary'));
+  }
+
+  /**
+   * Tests links with attributes after the address, or on more than one line.
+   */
+  public function testLinkVariants(): void {
+    $this->assertSame([
+      '[A][1] and [B][2]<br>[1]: https://a.example<br>[2]: /b',
+      '[A B][3] end<br>[3]: /a',
+      '[A B][4]<br>[4]: /a',
+    ], $this->renderValues([
+      '<p><a href="https://a.example" target="_blank" rel="noopener">A</a> and <a href="/b">B</a></p>',
+      "<p><a\nhref=\"/a\">A\nB</a> end</p>",
+      '<p><a href="/a">A<br>B</a></p>',
+    ]));
+  }
+
+  /**
+   * Tests that paragraphs and line breaks become line breaks.
+   */
+  public function testLineBreaks(): void {
+    $this->assertSame([
+      'One<br>Two<br>three four<br>Five<br>Six',
+      'One<br>Two',
+    ], $this->renderValues([
+      "<h2>One</h2>\n<p>Two<br />three\nfour</p>\n\n<ul>\n<li>Five</li>\n<li>Six</li>\n</ul>",
+      "One\r\n\r\nTwo",
+    ]));
   }
 
   /**
@@ -118,13 +146,13 @@ class FormatterTest extends KernelTestBase {
   }
 
   /**
-   * Tests that link numbers keep counting across a field's values.
+   * Tests that each value lists its own links, numbered across the field.
    */
   public function testMultipleValues(): void {
     $this->assertSame([
-      "[A][1][1]: /a\n",
-      "[B][2][1]: /a\n[2]: /b\n",
-      "None[1]: /a\n[2]: /b\n",
+      '[A][1]<br>[1]: /a',
+      '[B][2]<br>[2]: /b',
+      'None',
     ], $this->renderValues(['<a href="/a">A</a>', '<a href="/b">B</a>', 'None']));
   }
 
